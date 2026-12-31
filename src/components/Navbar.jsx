@@ -2,7 +2,11 @@ import { useState, useEffect } from "react";
 import { Sun, Moon } from "lucide-react";
 import "../styles/Navbar.css";
 
-const links = ["About", "Skills", "Projects", "Education", "Contact"];
+const links = [
+  { label: "Projects", id: "projects" },
+  { label: "About", id: "about" },
+  { label: "Contact", id: "contact" },
+];
 
 function Navbar({ isDark, onToggleTheme }) {
   const [scrolled, setScrolled] = useState(false);
@@ -14,23 +18,39 @@ function Navbar({ isDark, onToggleTheme }) {
   }, []);
 
   const scrollTo = (id) => {
-    document
-      .getElementById(id.toLowerCase())
-      ?.scrollIntoView({ behavior: "smooth" });
+    document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
   };
 
   return (
-    <nav className={`navbar ${scrolled ? "navbar--scrolled" : ""}`}>
-      <span className="navbar__logo">CK</span>
+    <nav
+      className={`navbar ${scrolled ? "navbar--scrolled" : ""}`}
+      aria-label="Primary navigation"
+    >
+      <button
+        type="button"
+        className="navbar__logo"
+        onClick={() => scrollTo("hero")}
+        aria-label="Back to top"
+      >
+        CK
+      </button>
       <div className="navbar__right">
         <ul className="navbar__links">
           {links.map((link) => (
-            <li key={link}>
-              <button onClick={() => scrollTo(link)}>{link}</button>
+            <li key={link.id}>
+              <button type="button" onClick={() => scrollTo(link.id)}>
+                {link.label}
+              </button>
             </li>
           ))}
         </ul>
-        <button className="navbar__theme-toggle" onClick={onToggleTheme}>
+        <button
+          type="button"
+          className="navbar__theme-toggle"
+          onClick={onToggleTheme}
+          aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
+          title={isDark ? "Switch to light mode" : "Switch to dark mode"}
+        >
           {isDark ? <Sun size={18} /> : <Moon size={18} />}
         </button>
       </div>

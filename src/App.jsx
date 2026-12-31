@@ -14,6 +14,7 @@ function App() {
       <div style={{ position: "relative", zIndex: 1, paddingTop: "64px" }}>
         <Routes>
           <Route path="/" element={<Home />} />
+          <Route path="*" element={<Home />} />
         </Routes>
       </div>
     </>

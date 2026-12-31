@@ -4,24 +4,40 @@
 /* ── Color tokens ───────────────────────────────────────── */
 :root {
   /* Light mode */
-  --color-bg: #ffffffff;
-  --color-surface: #dae2dfff;
-  --color-border: #a2a7a5ff;
-  --color-text-heading: #6d696aff;
-  --color-text-body: #6d696aff;
-  --color-text-muted: #a2a7a5ff;
-  --color-accent: #74b3ceff;
+  --color-bg: #fafbfa;
+  --color-surface: rgba(240, 243, 242, 0.78);
+  --color-surface-hover: rgba(232, 237, 235, 0.92);
+  --color-nav-scrolled: rgba(250, 251, 250, 0.82);
+  --color-border: rgba(28, 27, 27, 0.12);
+  --color-border-strong: rgba(28, 27, 27, 0.22);
+  --color-text-heading: #1c1b1b;
+  --color-text-body: #3e4342;
+  --color-text-muted: #646a68;
+  --color-accent: #3d84a3;
+  --color-accent-hover: #32708c;
+  --color-accent-soft: rgba(61, 132, 163, 0.11);
+  --color-btn-primary-text: #ffffff;
+  --color-hover-bg: rgba(28, 27, 27, 0.06);
+  --color-shadow: 0 12px 32px rgba(28, 27, 27, 0.06);
 }
 
 .dark {
   /* Dark mode */
   --color-bg: #1c1b1b;
-  --color-surface: #2a2829;
-  --color-border: #6d696aff;
-  --color-text-heading: #e2dadbff;
-  --color-text-body: #dae2dfff;
-  --color-text-muted: #a2a7a5ff;
-  --color-accent: #74b3ceff;
+  --color-surface: rgba(42, 40, 41, 0.65);
+  --color-surface-hover: rgba(50, 48, 49, 0.82);
+  --color-nav-scrolled: rgba(28, 27, 27, 0.74);
+  --color-border: rgba(226, 218, 219, 0.12);
+  --color-border-strong: rgba(226, 218, 219, 0.24);
+  --color-text-heading: #ebe4e5;
+  --color-text-body: #cbd3d0;
+  --color-text-muted: #939896;
+  --color-accent: #74b3ce;
+  --color-accent-hover: #8ac2da;
+  --color-accent-soft: rgba(116, 179, 206, 0.14);
+  --color-btn-primary-text: #14191b;
+  --color-hover-bg: rgba(226, 218, 219, 0.08);
+  --color-shadow: 0 16px 40px rgba(0, 0, 0, 0.28);
 }
 
 /* ── Reset & base ───────────────────────────────────────── */
@@ -38,10 +54,12 @@ html {
 }
 
 body {
-  font-family: "Inter", sans-serif;
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
   background-color: var(--color-bg);
   color: var(--color-text-body);
-  line-height: 1.6;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
   transition:
     background-color 0.3s ease,
     color 0.3s ease;
@@ -54,14 +72,51 @@ h4,
 h5,
 h6 {
   color: var(--color-text-heading);
-  line-height: 1.2;
+  line-height: 1.18;
+  letter-spacing: -0.025em;
 }
 
 a {
   color: var(--color-accent);
   text-decoration: none;
+  transition:
+    color 0.2s ease,
+    opacity 0.2s ease;
 }
 
-a:hover {
-  opacity: 0.8;
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+/* ── Shared section primitives ──────────────────────────── */
+.section {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 4.5rem 2.5rem;
+  scroll-margin-top: 76px;
+}
+
+.section__eyebrow {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--color-accent);
+  margin-bottom: 0.75rem;
+}
+
+.section__heading {
+  font-size: clamp(1.65rem, 3vw, 2.15rem);
+  font-weight: 700;
+  margin-bottom: 1.75rem;
+}
+
+@media (max-width: 768px) {
+  .section {
+    padding: 3.5rem 1.5rem;
+  }
 }

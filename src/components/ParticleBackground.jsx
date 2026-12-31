@@ -6,9 +6,11 @@ function ParticleBackground({ isDark }) {
   const animationId = useRef(null);
   const lastPos = useRef(null);
   const colorRef = useRef(isDark ? "226, 218, 219" : "109, 105, 106");
+  const isDarkRef = useRef(isDark);
 
   useEffect(() => {
     colorRef.current = isDark ? "226, 218, 219" : "109, 105, 106";
+    isDarkRef.current = isDark;
   }, [isDark]);
 
   useEffect(() => {
@@ -44,7 +46,9 @@ function ParticleBackground({ isDark }) {
 
     const animate = () => {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
-      ctx.globalCompositeOperation = "lighten";
+      ctx.globalCompositeOperation = isDarkRef.current
+        ? "lighten"
+        : "source-over";
       glows.current = glows.current.filter((g) => g.age < g.maxAge);
       for (const g of glows.current) {
         g.age++;

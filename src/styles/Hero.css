@@ -1,12 +1,12 @@
 .hero {
-  min-height: calc(100vh - 64px);
+  min-height: calc(92vh - 64px);
   display: flex;
   flex-direction: row;
   align-items: center;
   justify-content: center;
-  gap: 4rem;
-  padding: 6rem 2.5rem 4rem;
-  max-width: 1000px;
+  gap: 3.75rem;
+  padding: 5.5rem 2.5rem 3.5rem;
+  max-width: 960px;
   margin: 0 auto;
 }
 
@@ -16,12 +16,17 @@
 }
 
 .hero__image {
-  width: 240px;
-  height: 240px;
+  width: 228px;
+  height: 228px;
   border-radius: 50%;
   object-fit: cover;
-  border: 3px solid var(--color-accent);
-  box-shadow: 0 8px 32px rgba(116, 179, 206, 0.25);
+  border: 2px solid var(--color-border-strong);
+  box-shadow: var(--color-shadow);
+  transition: transform 0.35s ease;
+}
+
+.hero__image:hover {
+  transform: scale(1.02);
 }
 
 /* ── Right: Text content ──────────────────────────────── */
@@ -33,44 +38,47 @@
 
 .hero__greeting {
   display: block;
-  font-size: 1.1rem;
+  font-size: 1rem;
   font-weight: 500;
   color: var(--color-text-muted);
-  margin-bottom: 0.75rem;
+  margin-bottom: 0.6rem;
 }
 
 .hero__name {
-  font-size: clamp(2.5rem, 6vw, 4.5rem);
+  font-size: clamp(2.4rem, 5.5vw, 4rem);
   font-weight: 700;
   color: var(--color-text-heading);
   line-height: 1.05;
-  margin: 0 0 1rem;
+  letter-spacing: -0.03em;
+  margin: 0 0 0.9rem;
 }
 
 .hero__title {
-  font-size: clamp(1.1rem, 2.5vw, 1.6rem);
+  font-size: clamp(1rem, 2vw, 1.25rem);
   font-weight: 500;
   color: var(--color-accent);
-  margin: 0 0 1.5rem;
+  margin: 0 0 1.25rem;
 }
 
 .hero__bio {
-  font-size: 1.05rem;
+  font-size: 1.02rem;
   color: var(--color-text-body);
-  line-height: 1.8;
-  max-width: 480px;
-  margin: 0 0 2.5rem;
+  line-height: 1.75;
+  max-width: 500px;
+  margin: 0 0 2rem;
 }
 
 .hero__buttons {
   display: flex;
+  flex-wrap: wrap;
   gap: 0.75rem;
+  margin-bottom: 1.75rem;
 }
 
 .hero__btn {
-  padding: 0.7rem 1.6rem;
+  padding: 0.75rem 1.45rem;
   border-radius: 10px;
-  font-size: 0.9rem;
+  font-size: 0.92rem;
   font-weight: 600;
   font-family: inherit;
   cursor: pointer;
@@ -78,44 +86,85 @@
   text-decoration: none;
   display: inline-flex;
   align-items: center;
+  gap: 0.45rem;
   transition:
     transform 0.2s ease,
+    background-color 0.2s ease,
+    border-color 0.2s ease,
     box-shadow 0.2s ease;
 }
 
 .hero__btn:hover {
-  transform: scale(1.04);
+  transform: translateY(-1px);
+  opacity: 1;
 }
 
 .hero__btn--primary {
   background: var(--color-accent);
-  color: #fff;
-  box-shadow: 0 4px 16px rgba(116, 179, 206, 0.3);
+  color: var(--color-btn-primary-text);
+  box-shadow: 0 4px 16px rgba(116, 179, 206, 0.25);
 }
 
 .hero__btn--primary:hover {
-  box-shadow: 0 6px 24px rgba(116, 179, 206, 0.45);
+  background: var(--color-accent-hover);
+  box-shadow: 0 6px 24px rgba(116, 179, 206, 0.36);
 }
 
 .hero__btn--secondary {
-  background: transparent;
+  background: var(--color-surface);
   color: var(--color-text-heading);
   border: 1px solid var(--color-border);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.hero__btn--secondary:hover {
+  background: var(--color-surface-hover);
+  border-color: var(--color-border-strong);
+}
+
+/* ── Quick social row ─────────────────────────────────── */
+.hero__socials {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+
+.hero__social-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: var(--color-text-muted);
+  transition: color 0.2s ease;
+}
+
+.hero__social-link:hover {
+  color: var(--color-text-heading);
+  opacity: 1;
+}
+
+.hero__social-dot {
+  color: var(--color-border-strong);
+  user-select: none;
 }
 
 /* ── Responsive ───────────────────────────────────────── */
 @media (max-width: 768px) {
   .hero {
+    min-height: auto;
     flex-direction: column;
     align-items: center;
     text-align: center;
     gap: 2rem;
-    padding: 4rem 1.5rem;
+    padding: 3.5rem 1.5rem 2.5rem;
   }
 
   .hero__image {
-    width: 180px;
-    height: 180px;
+    width: 172px;
+    height: 172px;
   }
 
   .hero__content {
@@ -123,11 +172,11 @@
   }
 
   .hero__bio {
-    text-align: left;
+    text-align: center;
   }
 
-  .hero__buttons {
-    flex-wrap: wrap;
+  .hero__buttons,
+  .hero__socials {
     justify-content: center;
   }
 }
